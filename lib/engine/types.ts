@@ -184,6 +184,8 @@ export interface RoomState {
   teams: Record<TeamId, TeamState>;
   round: RoundState | null;
   recentTemplateIds: string[];
+  /** Rounds started so far. Kept across returnToLobby so numbers keep climbing. */
+  roundCount?: number;
 }
 
 /* ------------------------------------------------------------------ */
@@ -253,6 +255,13 @@ export interface PublicTeam {
   cards: CardData[];
 }
 
+export interface PublicBid {
+  team: TeamId;
+  playerName: string;
+  amount: number;
+  increment: Increment;
+}
+
 export interface PublicLot {
   lotNumber: number;
   card: CardData;
@@ -260,6 +269,8 @@ export interface PublicLot {
   highestBidderTeam: TeamId | null;
   highestBidderName: string | null;
   result: LotResult | null;
+  /** Most recent bids on this lot, oldest first. Capped so views stay small. */
+  bids: PublicBid[];
 }
 
 export interface PublicAuctionRecord {
@@ -334,6 +345,8 @@ export interface PublicViewer {
 export interface PublicRoomView {
   code: string;
   version: number;
+  /** Rounds started so far in this room (0 during the first lobby). */
+  roundCount: number;
   phase: Phase;
   settings: RoundSettings;
   players: PublicPlayer[];

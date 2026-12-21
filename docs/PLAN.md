@@ -44,19 +44,19 @@ lobby ──startRound──▶ lot_open ──closeBidding──▶ lot_result
 ## Components
 
 ### Engine (`lib/engine/`)
-- `types.ts` — private state, actions, public view types, limits, errors.
-- `room.ts` — pure reducer: `createRoom`, `addPlayer`, `applyAction`. Never mutates input, never changes `version`.
-- `view.ts` — `toPublicView()`: the only boundary between hidden and public data.
+- `types.ts`: private state, actions, public view types, limits, errors.
+- `room.ts`: pure reducer: `createRoom`, `addPlayer`, `applyAction`. Never mutates input, never changes `version`.
+- `view.ts`: `toPublicView()`: the only boundary between hidden and public data.
 
 ### Challenge generator (`lib/challenge/`)
-- `templates.ts` — 45+ hand-written templates across 5 tones with slot word banks, compatible card-type modes and a tag-based card selector.
-- `generator.ts` — picks a non-recent template, fills slots, splits into words, chooses 1–2 initial content words, builds a hint plan for every second lot while reserving 2 hidden words.
+- `templates.ts`: 45+ hand-written templates across 5 tones with slot word banks, compatible card-type modes and a tag-based card selector.
+- `generator.ts`: picks a non-recent template, fills slots, splits into words, chooses 1–2 initial content words, builds a hint plan for every second lot while reserving 2 hidden words.
 
 ### Cards (`lib/cards/`, `scripts/`, `data/`, `public/cards/`)
-- `scripts/build-cards.ts` — dev-time script: pulls the TCG card list from YGOProDeck, curates ~500 cards, maps tags, downloads small card images locally, validates and writes `data/cards.json`.
+- `scripts/build-cards.ts`: dev-time script: pulls the TCG card list from YGOProDeck, curates ~500 cards, maps tags, downloads small card images locally, validates and writes `data/cards.json`.
 - Runtime reads only the committed snapshot; zero network calls to card sources.
 - Tags: auto (`monster`, `spell`, `trap`, `race:*`, `attr:*`, `frame:*`, `archetype:*`, `level:*`, `atk:low/high/massive/zero`, frame groups) plus curated (`iconic`, `anime`, `kaiba`, `egyptian-god`, `exodia`, `dark-magician`, `hero`, `toon`, `ojama`, `kuriboh`, `cyber`, `cute`, `funny`, `useless`, `villain`, `intimidating`, `meme`, `iconic-spell`, `iconic-trap`, `boardwipe`, `negate`, `revive`, `draw`, `burn`).
-- `selectLots()` — filters by mode, plants 1–2 selector matches, fills the rest randomly (no duplicates), shuffles the final order.
+- `selectLots()`: filters by mode, plants 1–2 selector matches, fills the rest randomly (no duplicates), shuffles the final order.
 
 ### Server (`lib/server/`, `app/api/`)
 - Upstash Redis store keyed `ygo-auction:room:{CODE}` with 24h TTL; compare-and-swap Lua commit on `version`; in-memory fallback for local dev (blocked in Vercel production/preview).
@@ -72,7 +72,7 @@ lobby ──startRound──▶ lot_open ──closeBidding──▶ lot_result
 | `POST /api/rooms/[code]/action` | `{ action: ClientAction }` → `{ view }` |
 
 ### Client (`lib/client/`, `components/`, `app/`)
-- `useRoom(code)` — seat storage in `localStorage`, 1s polling while visible, immediate refresh after actions, version-guarded updates, global action error toast.
+- `useRoom(code)`: seat storage in `localStorage`, 1s polling while visible, immediate refresh after actions, version-guarded updates, global action error toast.
 - Screens: Home (create/join), Lobby (teams, settings, start), GameScreen (challenge board, card stage, bid controls, host bar, collections, history), TradePanel (both trade windows), RevealScreen.
 
 ## Hidden-Information Guarantees
