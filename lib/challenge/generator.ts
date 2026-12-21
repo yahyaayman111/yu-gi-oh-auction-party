@@ -53,9 +53,9 @@ function fillTemplate(template: ChallengeTemplate, rng: () => number): string {
 
 /**
  * Picks a template that was not used recently, fills its slots and builds the
- * hint plan: 1 to 2 content words up front, then one more word after every
- * two finished lots. At least LIMITS.reservedHiddenWords words always stay
- * hidden until the final reveal.
+ * hint plan: the first word of the challenge is revealed right at the start,
+ * then one more word appears after every two finished lots. At least
+ * LIMITS.reservedHiddenWords words always stay hidden until the final reveal.
  */
 export function generateChallenge(input: {
   cards: CardData[];
@@ -78,19 +78,14 @@ export function generateChallenge(input: {
     .map((w, i) => (isContentWord(w) ? i : -1))
     .filter((i) => i >= 0);
 
-  let initialCount = rng() < 0.5 ? 1 : 2;
-  initialCount = Math.min(initialCount, Math.max(1, contentIndices.length));
+  // The very first word is always the starting hint, shown from the first lot.
+  const initialRevealed = [0];
   const maxRevealed = Math.max(0, words.length - LIMITS.reservedHiddenWords);
-  initialCount = Math.min(initialCount, maxRevealed >= 1 ? maxRevealed : 0);
-  if (initialCount < 1) throw new Error('Generated challenge has no room for hints');
+  if (maxRevealed < 1) throw new Error('Generated challenge has no room for hints');
 
-  const shuffledContent = shuffle(contentIndices, rng);
-  const initialRevealed = shuffledContent.slice(0, initialCount).sort((a, b) => a - b);
-  const initialSet = new Set(initialRevealed);
-
-  const remainingByPosition = contentIndices.filter((i) => !initialSet.has(i));
+  const remainingByPosition = contentIndices.filter((i) => i !== 0);
   const hintSlots = Math.floor(totalLots / 2);
-  const hintCount = Math.min(hintSlots, Math.max(0, maxRevealed - initialCount), remainingByPosition.length);
+  const hintCount = Math.min(hintSlots, Math.max(0, maxRevealed - initialRevealed.length), remainingByPosition.length);
   const hintPlan = remainingByPosition
     .slice(0, hintCount)
     .map((wordIndex, i) => ({ afterLot: (i + 1) * 2, wordIndex }));
