@@ -98,7 +98,7 @@ async function request(path: string, options: RequestOptions = {}): Promise<unkn
     if (!message) {
       message =
         response.status === 409
-          ? 'The room changed at the same time — refreshing so you can try again.'
+          ? 'The room changed at the same time, refreshing so you can try again.'
           : GENERIC_MESSAGE;
     }
     throw new ApiError(response.status, code, message);
@@ -140,7 +140,7 @@ function parseViewPayload(payload: unknown): PublicRoomView {
   return view;
 }
 
-/** POST /api/rooms — creates a room and seats the caller as the Team A host. */
+/** POST /api/rooms: creates a room and seats the caller as the Team A host. */
 export async function createRoom(
   hostName: string,
 ): Promise<{ session: ClientSession; view: PublicRoomView }> {
@@ -151,7 +151,7 @@ export async function createRoom(
   return parseSessionPayload(payload);
 }
 
-/** POST /api/rooms/{code}/join — joins an existing room on the chosen team. */
+/** POST /api/rooms/{code}/join: joins an existing room on the chosen team. */
 export async function joinRoom(
   code: string,
   name: string,
@@ -165,7 +165,7 @@ export async function joinRoom(
   return parseSessionPayload(payload);
 }
 
-/** GET /api/rooms/{code}/state — full public snapshot for the seated player. */
+/** GET /api/rooms/{code}/state: full public snapshot for the seated player. */
 export async function fetchState(session: ClientSession): Promise<PublicRoomView> {
   const payload = await request(`/api/rooms/${encodeURIComponent(session.code)}/state`, {
     headers: authHeaders(session),
@@ -173,7 +173,7 @@ export async function fetchState(session: ClientSession): Promise<PublicRoomView
   return parseViewPayload(payload);
 }
 
-/** POST /api/rooms/{code}/action — sends one game action and returns the fresh view. */
+/** POST /api/rooms/{code}/action: sends one game action and returns the fresh view. */
 export async function sendAction(
   session: ClientSession,
   action: ClientAction,

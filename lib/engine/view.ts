@@ -71,6 +71,12 @@ export function toPublicView(
           ? (state.players[lotState.highestBidderPlayerId]?.name ?? null)
           : null,
         result: lotState.result,
+        bids: lotState.bids.slice(-5).map((b) => ({
+          team: b.team,
+          playerName: state.players[b.playerId]?.name ?? 'Unknown',
+          amount: b.amount,
+          increment: b.increment,
+        })),
       };
     }
 
@@ -129,6 +135,7 @@ export function toPublicView(
   return {
     code: state.code,
     version: state.version,
+    roundCount: state.roundCount ?? state.round?.roundNumber ?? 0,
     phase: state.phase,
     settings: { ...state.settings },
     players,

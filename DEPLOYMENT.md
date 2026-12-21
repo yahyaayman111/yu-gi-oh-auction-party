@@ -1,6 +1,6 @@
 # Deploying Yu-Gi-Oh! Auction Party on Vercel (free)
 
-This app is designed to run on Vercel's free tier with **one** free add-on: Upstash Redis (via the Vercel Marketplace). There are no WebSockets, cron jobs or background workers — devices sync by polling once per second and every action is a normal API request.
+This app is designed to run on Vercel's free tier with **one** free add-on: Upstash Redis (via the Vercel Marketplace). There are no WebSockets, cron jobs or background workers: devices sync by polling once per second and every action is a normal API request.
 
 ## 1. Import the project
 
@@ -31,7 +31,7 @@ The game stores room state (including the secret challenge) in Redis so every se
 ## Free-tier notes
 
 - Rooms expire automatically after 24 hours of inactivity.
-- A 10-minute round with 2–4 devices polling once per second costs roughly 1,500–3,000 Redis reads — far inside Upstash's free monthly quota for friends-scale play.
+- A 10-minute round with 2–4 devices polling once per second costs roughly 1,500–3,000 Redis reads: far inside Upstash's free monthly quota for friends-scale play.
 - Vercel Hobby is intended for non-commercial projects, which matches this free fan game.
 - If traffic grows, raise the poll interval in `lib/client/useRoom.ts` (e.g. 1500–2000 ms) to cut reads.
 
@@ -39,7 +39,7 @@ The game stores room state (including the secret challenge) in Redis so every se
 
 | Symptom | Fix |
 |---|---|
-| "Server storage is not configured" | Upstash env vars are missing on the deployment. Connect Upstash and redeploy. |
-| A bid says the room updated too fast | Normal under simultaneous taps — the client refreshes and you can tap again. |
+| "Server storage is not configured" | Upstash env vars are missing on the deployment. Connect Upstash and redeploy. Visit `/api/health` on your deployment to confirm: it should report `"storage": "upstash"`. |
+| A bid says the room updated too fast | Normal under simultaneous taps: the client refreshes and you can tap again. |
 | Can't join after the round started | Joining is only allowed in the lobby; rejoin with the same device/browser to reclaim a seat. |
-| Card images missing | Run `npm run cards:build` locally and commit `public/cards/` + `data/cards.json`. |
+| Card images missing | Images load from the YGOPRODeck CDN in the player browser, with a styled fallback when one fails. To host them yourself, run `npm run cards:build -- --download-images` and commit `public/cards/` + `data/cards.json`. |

@@ -112,6 +112,17 @@ export function useRoom(code: string): UseRoomResult {
   const statusRef = useRef<RoomStatus>('connecting');
   const versionRef = useRef(-1);
   const inFlightRef = useRef(false);
+  const busyCountRef = useRef(0);
+
+  const beginBusy = useCallback(() => {
+    busyCountRef.current += 1;
+    beginBusy();
+  }, []);
+
+  const endBusy = useCallback(() => {
+    busyCountRef.current = Math.max(0, busyCountRef.current - 1);
+    if (busyCountRef.current === 0) setBusy(false);
+  }, []);
 
   const updateStatus = useCallback((next: RoomStatus) => {
     statusRef.current = next;
@@ -158,6 +169,7 @@ export function useRoom(code: string): UseRoomResult {
     let cancelled = false;
     inFlightRef.current = false;
     versionRef.current = -1;
+    busyCountRef.current = 0;
     setBusy(false);
     setActionError(null);
     setError(null);
@@ -276,7 +288,7 @@ export function useRoom(code: string): UseRoomResult {
         setError('Enter a display name to join the room.');
         return false;
       }
-      setBusy(true);
+      beginBusy();
       setError(null);
       setActionError(null);
       try {
@@ -297,10 +309,10 @@ export function useRoom(code: string): UseRoomResult {
         }
         return false;
       } finally {
-        setBusy(false);
+        endBusy();
       }
     },
-    [normalizedCode, updateStatus],
+    [normalizedCode, updateStatus, beginBusy, endBusy],
   );
 
   /* ---------------------------------------------------------------- */
@@ -315,7 +327,7 @@ export function useRoom(code: string): UseRoomResult {
         return false;
       }
 
-      setBusy(true);
+      beginBusy();
       setActionError(null);
       try {
         const nextView = await sendAction(current, action);
@@ -340,16 +352,16 @@ export function useRoom(code: string): UseRoomResult {
             const fresh = await fetchState(current);
             applyView(fresh);
           } catch {
-            // Ignore — the regular poll will retry.
+            // Ignore: the regular poll will retry.
           }
         })();
 
         return false;
       } finally {
-        setBusy(false);
+        endBusy();
       }
     },
-    [normalizedCode, applyView, updateStatus, dropSeat, failRoom],
+    [normalizedCode, applyView, updateStatus, dropSeat, failRoom, beginBusy, endBusy],
   );
 
   const clearActionError = useCallback(() => setActionError(null), []);
