@@ -104,7 +104,7 @@ export interface ChallengeSecret {
   text: string;
   /** The challenge split into word tokens (punctuation kept attached). */
   words: string[];
-  /** Word indices revealed when the round starts (1-2). */
+  /** Word indices revealed when the round starts. Always the first word: [0]. */
   initialRevealed: number[];
   /** Hints revealed as finished lots accumulate. Sorted by afterLot. */
   hintPlan: { afterLot: number; wordIndex: number }[];

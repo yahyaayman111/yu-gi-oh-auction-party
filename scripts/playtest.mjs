@@ -98,6 +98,8 @@ async function main() {
   view = await mustAct(host, { type: 'startRound' }, 'host starts round');
   check('round opens on lot 1', view?.phase === 'lot_open' && view?.round?.lot?.lotNumber === 1);
   check('challenge starts mostly hidden', (view?.round?.challenge?.revealedCount ?? 99) < (view?.round?.challenge?.wordCount ?? 0));
+  const firstWordAtStart = view?.round?.challenge?.tokens?.[0]?.text;
+  check('first word is the starting hint', Boolean(firstWordAtStart) && view?.round?.challenge?.revealedCount === 1, `first word: ${firstWordAtStart}`);
   check('planted cards hidden before reveal', view?.round?.plantedCardIds === null && view?.round?.challenge?.fullText === null);
 
   const badBid = await act(guest, { type: 'placeBid', increment: 3 });
@@ -191,6 +193,7 @@ async function main() {
   check('challenge revealed', view.phase === 'revealed' && Boolean(view.round.challenge.fullText));
   check('planted cards disclosed at reveal', Array.isArray(view.round.plantedCardIds) && view.round.plantedCardIds.length >= 1);
   const fullText = view.round.challenge.fullText;
+  check('starting hint was the first word of the challenge', fullText?.split(' ')[0] === firstWordAtStart, `expected ${firstWordAtStart}`);
   const leaked = preRevealViews.some((json) => fullText && json.includes(fullText));
   check('full challenge never appeared in a pre-reveal view', !leaked);
   const spent = view.round.auctionHistory.reduce((sum, r) => sum + r.result.price, 0);

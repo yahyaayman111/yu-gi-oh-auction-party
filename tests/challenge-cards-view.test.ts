@@ -53,8 +53,8 @@ describe('challenge generator', () => {
         const gen = generateChallenge({ cards, mode, totalLots: 8, recentTemplateIds: [], rng });
         expect(gen.words.length).toBeGreaterThanOrEqual(8);
         expect(gen.words.join(' ')).toBe(gen.text);
-        expect(gen.initialRevealed.length).toBeGreaterThanOrEqual(1);
-        expect(gen.initialRevealed.length).toBeLessThanOrEqual(2);
+        expect(gen.initialRevealed).toEqual([0]);
+        expect(gen.words[0]).toBeTruthy();
         const totalRevealed = gen.initialRevealed.length + gen.hintPlan.length;
         expect(totalRevealed).toBeLessThanOrEqual(gen.words.length - LIMITS.reservedHiddenWords);
         for (const [i, hint] of gen.hintPlan.entries()) {
@@ -137,6 +137,8 @@ describe('public view hidden information', () => {
       expect(inTokens).toBe(false);
     }
     expect(view.round!.challenge.tokens.filter((t) => t.text === null).length).toBeGreaterThanOrEqual(2);
+    expect(view.round!.challenge.tokens[0]?.text).toBe(secret.words[0]);
+    expect(view.round!.challenge.revealedCount).toBe(1);
 
     const futureIds = state.round!.lotOrder.slice(1);
     for (const id of futureIds) {

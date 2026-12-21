@@ -13,7 +13,7 @@ Two teams share a **$50 budget** and bid on real Yu-Gi-Oh! cards while a secret 
 - **Online rooms**: 5-character room code, Host + Join, any number of devices per team, no accounts. Reloading keeps your seat.
 - **Host-driven auction**: the host (on Team A) reveals cards and closes bidding manually. Anyone on a team can bid `+$1`, `+$2` or `+$5` on the current bid.
 - **Secret procedural challenges**: a server-side template engine with 5 tones (absurd, strategic, roast, anime/memes, chaotic). No LLM, no made-up card facts, no repeated templates.
-- **Progressive word hints**: 1–2 words are shown at the start, then one more word after every 2 finished lots (sold or discarded). At least 2 words always stay hidden until the final reveal.
+- **Progressive word hints**: the first word is shown at the start, then one more word after every 2 finished lots (sold or discarded). At least 2 words always stay hidden until the final reveal.
 - **Challenge-aware card pool**: 1–2 "planted" cards that clearly relate to the hidden challenge are mixed into random lots from a locally bundled, curated snapshot of 137 real cards.
 - **Three card-type modes**: Monsters only, Mixed (all cards), or Spells & Traps only.
 - **Two trade windows**: at the halfway lot, teams can swap cards **and leftover cash**; after the final lot, a **cards-only** window opens before the reveal. One open offer per team, accept/decline/withdraw, full trade history.
@@ -25,7 +25,7 @@ Two teams share a **$50 budget** and bid on real Yu-Gi-Oh! cards while a secret 
 ## How a Round Works (defaults: 8 lots, $50 per team)
 
 1. **Lobby**: host creates a room and shares the 5-character code. Players join Team A (host's team) or Team B. Host can edit team names, lot count, starting budget and card-type mode.
-2. **Round start**: the challenge is generated and stored on the server. 1–2 words are revealed as chips. Lot 1 appears.
+2. **Round start**: the challenge is generated and stored on the server. the first word is revealed as a chip. Lot 1 appears.
 3. **Each lot**
    - `Bidding Open`: teams raise the current bid by $1, $2 or $5. You can't outbid yourself or exceed your budget.
    - Host presses **Close Bidding**: highest bidder pays and takes the card; if nobody bid, the card is **discarded**.

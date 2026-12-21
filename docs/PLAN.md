@@ -13,7 +13,7 @@
 | Card types | Monsters only / Mixed (all) / Spells & Traps only |
 | Card pool | 1–2 planted challenge-relevant cards + random cards from a curated local snapshot |
 | Challenges | Server-side template engine, 5 tones (absurd, strategic, roast, anime, chaotic), no LLM |
-| Hints | Words only, 1–2 initial words, +1 word after every 2 finished lots (sold or discarded), at least 2 words reserved for the full reveal |
+| Hints | Words only, first word revealed at the start, +1 word after every 2 finished lots (sold or discarded), at least 2 words reserved for the full reveal |
 | Trading | Window 1 after half the lots: cards + leftover cash. Window 2 before reveal: cards only. Offer/accept UI, one open offer per team, cards required on both sides |
 | Ending | Full reveal → discussion → no winner, no scoring |
 | Look | Dramatic card-show: dark indigo/gold stage, glowing card presentation, bold buttons |
@@ -50,7 +50,7 @@ lobby ──startRound──▶ lot_open ──closeBidding──▶ lot_result
 
 ### Challenge generator (`lib/challenge/`)
 - `templates.ts`: 45+ hand-written templates across 5 tones with slot word banks, compatible card-type modes and a tag-based card selector.
-- `generator.ts`: picks a non-recent template, fills slots, splits into words, chooses 1–2 initial content words, builds a hint plan for every second lot while reserving 2 hidden words.
+- `generator.ts`: picks a non-recent template, fills slots, splits into words, always reveals the first word at the start, builds a hint plan for every second lot while reserving 2 hidden words.
 
 ### Cards (`lib/cards/`, `scripts/`, `data/`, `public/cards/`)
 - `scripts/build-cards.ts`: dev-time script: pulls the TCG card list from YGOProDeck, curates ~500 cards, maps tags, downloads small card images locally, validates and writes `data/cards.json`.
